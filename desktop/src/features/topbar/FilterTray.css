@@ -1,0 +1,53 @@
+/* P1-T7: inset box inside the top bar. */
+.tray { display: flex; align-items: center; gap: var(--s-1); height: 44px; padding: var(--s-1); margin: 0 var(--s-3); min-width: 0;
+  background: var(--inset); border: 1px solid var(--line-strong); border-radius: calc(var(--r-md) + var(--s-1)); }
+.tray-kinds { display: flex; gap: 2px; flex: none; }
+.tray-kind, .tray-all { display: inline-flex; align-items: center; gap: 6px; height: 34px; min-width: 34px; padding: 0 var(--s-2); border: 0; border-radius: var(--r-md);
+  background: transparent; color: var(--text-3); opacity: .7; font-weight: 500; font-size: var(--f-sm);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease); }
+/* Off: icon and number drop to --text-3; on: icon in its kind colour. */
+.tray-kind-icon { display: inline-flex; }
+.tray-kind:not([data-on]) .tray-kind-icon { filter: grayscale(1); }
+.tray-kind[data-on], .tray-all[data-on] { background: var(--surface); color: var(--text); opacity: 1; box-shadow: var(--shadow-panel), 0 0 0 1px var(--line); }
+.tray-kind:hover, .tray-all:hover { opacity: 1; }
+.tray-kind-count { min-width: 2ch; text-align: left; }
+/* "All" is not a .tray-kind: scripts read .tray-kind[aria-pressed] as "a kind is selected". */
+.tray-all { padding: 0 10px; white-space: nowrap; }
+.tray .segmented { flex: none; background: transparent; padding: 0; }
+.tray .segmented-item { height: 34px; }
+.tray-filter { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 var(--s-2); flex: none;
+  border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font-weight: 500; font-size: var(--f-md); }
+.tray-filter:hover, .tray-filter[data-open] { background: var(--surface); color: var(--text); }
+.tray-badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-chip); background: var(--accent); color: var(--accent-text);
+  font-size: var(--f-xs); line-height: 18px; text-align: center; }
+.tray .chip { flex: none; height: 28px; }
+.tray-result { flex: none; padding: 0 var(--s-1); border: 0; background: none; color: var(--text-3); font-size: var(--f-sm); white-space: nowrap; }
+.tray-result[data-clickable] { cursor: pointer; border-radius: var(--r-sm); }
+.tray-result[data-clickable]:hover { color: var(--text); text-decoration: line-through; }
+.tray-sep { flex: none; width: 1px; height: 22px; margin: 0 var(--s-1); background: var(--line-strong); }
+.tray-new { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 var(--s-3); flex: none; border: 0; border-radius: var(--r-md);
+  background: var(--accent); color: var(--accent-text); font-weight: 600; font-size: var(--f-md); white-space: nowrap; }
+.tray-new:hover { filter: brightness(1.06); }
+.tray-new-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+.tray-new-sub { font-size: 10.5px; font-weight: 500; opacity: .85; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+/* P5-T3 rule 1: tray alone on row 2; "新建道具" pinned right, the rest scrolls with a 16px fade. */
+.tray[data-layout="narrow"] { flex: 1; margin: 0; }
+.tray-scroll { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s-1); overflow-x: auto; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 16px), transparent); mask-image: linear-gradient(to right, black calc(100% - 16px), transparent);
+  padding-right: var(--s-4); }
+.tray-scroll::-webkit-scrollbar { display: none; }
+
+/* Keep creation accessible when a map name, counts or chips exhaust a single row. */
+.tray:not([data-layout="narrow"]) { container-type: inline-size; flex: 1; }
+.tray:not([data-layout="narrow"]) .tray-scroll { flex: 1 1 auto; mask-image: none; padding-right: 0; }
+.tray-scroll > * { flex-shrink: 0; }
+@container (max-width: 745px) {
+  .tray-kind-count { display: none; }
+  .tray-new-sub { max-width: 90px; }
+}
+@container (max-width: 590px) {
+  .tray-new-sub { display: none; }
+  .tray-kind, .tray-all { padding-inline: 6px; }
+  .tray .segmented-item { padding-inline: 9px; }
+  .tray-new { padding-inline: 8px; }
+}

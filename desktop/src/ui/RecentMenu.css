@@ -1,0 +1,7 @@
+.recent { position: relative; min-width: 0; }
+.recent-menu { position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: var(--z-popover); padding: var(--s-1); border: 1px solid var(--line-strong);
+  border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-card); }
+.recent-head { padding: 2px var(--s-2); font-size: var(--f-xs); color: var(--text-3); }
+.recent-row { padding: var(--s-1) var(--s-2); border-radius: var(--r-sm); font-size: var(--f-sm); color: var(--text); cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recent-row[aria-selected="true"] { background: var(--accent-soft); }

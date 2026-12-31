@@ -1,0 +1,13 @@
+.segmented { display: inline-flex; gap: 2px; padding: 3px; background: var(--inset); border-radius: var(--r-md); }
+.segmented-item { display: inline-flex; align-items: center; gap: 6px; height: calc(var(--h-md) - 6px); padding: 0 var(--s-3); border: 0;
+  border-radius: calc(var(--r-md) - 3px); background: transparent; color: var(--text-2); font-weight: 500; font-size: var(--f-md);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.segmented[data-size="sm"] .segmented-item { height: calc(var(--h-sm) - 6px); font-size: var(--f-sm); padding: 0 var(--s-2); }
+.segmented-item:hover:not(:disabled) { color: var(--text); }
+.segmented-item[data-selected] { color: var(--text); }
+.segmented[role="radiogroup"] { isolation: isolate; }
+.segmented-item[role="radio"] { position: relative; }
+.segmented-indicator { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; visibility: hidden; }
+.segmented-item[data-selected] .segmented-indicator { visibility: visible; }
+.segmented-item[aria-pressed="true"], .segmented-indicator { background: var(--surface); box-shadow: var(--shadow-panel), 0 0 0 1px var(--line); }
+.segmented-item:disabled { opacity: .48; cursor: default; }

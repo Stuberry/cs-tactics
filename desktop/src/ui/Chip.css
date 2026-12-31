@@ -1,0 +1,10 @@
+.chip { display: inline-flex; align-items: center; height: 24px; border-radius: var(--r-chip); font-size: var(--f-sm); font-weight: 500;
+  background: var(--inset); color: var(--text); border: 1px solid transparent; white-space: nowrap; }
+.chip[data-variant="outline"] { background: transparent; border-color: var(--line-strong); color: var(--text-2); }
+.chip[data-variant="on"] { background: var(--accent); color: var(--accent-text); }
+.chip-body { display: inline-flex; align-items: center; gap: var(--s-1); height: 100%; padding: 0 10px; border: 0; background: none; color: inherit; border-radius: inherit; font: inherit; }
+.chip[data-clearable] .chip-body { padding-right: 0; }
+/* Clear hit area >= 20x20 (P0-T5). */
+.chip-clear { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin: 0 2px 0 0; padding: 0;
+  border: 0; border-radius: var(--r-chip); background: none; color: inherit; opacity: .75; }
+.chip-clear:hover { opacity: 1; background: var(--inset); }

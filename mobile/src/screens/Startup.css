@@ -1,0 +1,19 @@
+/* P6-T3 startup page: one centred box. */
+.startup { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--s-4); background: var(--bg); color: var(--text); overflow-y: auto; }
+.startup-box { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-6); border-radius: var(--r-panel);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-panel); }
+.startup-title { margin: 0; font-size: var(--f-2xl); font-weight: 600; }
+.startup-text { margin: 0; font-size: var(--f-md); line-height: var(--lh); }
+.startup-muted { margin: var(--s-1) 0 0; color: var(--text-3); font-size: var(--f-sm); line-height: var(--lh); overflow-wrap: anywhere; }
+.startup-path { font-size: var(--f-sm); overflow-wrap: anywhere; }
+.startup-alert { display: flex; gap: var(--s-3); padding: var(--s-3); border-radius: var(--r-md); background: var(--danger-soft); color: var(--text); }
+.startup-alert > svg { flex: none; color: var(--danger); margin-top: 2px; }
+.startup-alert[data-kind="warning"] { background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.startup-alert[data-kind="warning"] > svg { color: var(--warn); }
+.startup-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.startup-check { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--text-2); font-size: var(--f-sm); cursor: pointer; }
+.startup-notice { margin: 0; color: var(--text-2); font-size: var(--f-sm); white-space: pre-line; overflow-wrap: anywhere; }
+.startup-error { margin: 0; color: var(--danger); font-size: var(--f-sm); overflow-wrap: anywhere; }
+.startup-details { margin-top: var(--s-1); color: var(--text-3); font-size: var(--f-xs); }
+.startup-details summary { cursor: pointer; }
+.startup-details code { display: block; margin-top: var(--s-1); white-space: pre-wrap; overflow-wrap: anywhere; }

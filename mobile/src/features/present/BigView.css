@@ -1,0 +1,92 @@
+/* 04 P5-T2 big view. Covers .ws-body and the workspace padding below the top bar; the top bar (and its tray) stays above. */
+.bv { position: absolute; inset: 0 calc(var(--s-4) * -1) calc(var(--s-4) * -1); z-index: var(--z-card); display: flex; min-height: 0;
+  background: var(--present-bg); color: var(--text); }
+.bv-left { flex: none; width: 380px; min-width: 0; box-sizing: content-box; padding: 20px; display: flex; flex-direction: column; gap: var(--s-3); min-height: 0; }
+.bv-head { display: flex; align-items: baseline; gap: var(--s-2); height: 28px; }
+.bv-head-title { font-size: var(--f-lg); font-weight: 700; }
+.bv-head-map { color: var(--text-3); font-size: var(--f-sm); }
+.bv-exit { margin-left: auto; border: 0; background: none; color: var(--text-2); font: inherit; font-size: var(--f-sm); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.bv-mini { flex: none; width: 380px; height: 380px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-card); overflow: hidden; background: var(--map-bg); cursor: pointer; }
+.bv-mini-svg { display: block; width: 100%; height: 100%; }
+.bv-mini-grid { fill: var(--map-bg); }
+.bv-mini-other { fill: var(--text-3); opacity: .3; }
+.bv-mini-line { stroke: var(--text); }
+.bv-mini-stand { fill: var(--present-bg); stroke: var(--text); }
+.bv-mini-land { fill: var(--k); stroke: var(--text); }
+.bv-big-map { width: 100%; height: 100%; }
+.bv-list-head { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-2); font-weight: 700; font-size: var(--f-lg); }
+.bv-src-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.bv-list-count { margin-left: auto; color: var(--text-3); font-weight: 400; font-size: var(--f-sm); font-variant-numeric: tabular-nums; }
+.bv-list { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.bv-list[data-bounce^="start"] { animation: bv-bounce-a var(--t) var(--ease); }
+.bv-list[data-bounce$="1"][data-bounce^="start"] { animation-name: bv-bounce-b; }
+.bv-list[data-bounce^="end"] { animation: bv-bounce-c var(--t) var(--ease); }
+.bv-list[data-bounce$="1"][data-bounce^="end"] { animation-name: bv-bounce-d; }
+@keyframes bv-bounce-a { 50% { transform: translateY(6px); } }
+@keyframes bv-bounce-b { 50% { transform: translateY(6px); } }
+@keyframes bv-bounce-c { 50% { transform: translateY(-6px); } }
+@keyframes bv-bounce-d { 50% { transform: translateY(-6px); } }
+.bv-row { width: 100%; display: flex; align-items: center; gap: var(--s-3); height: 48px; padding: 0 var(--s-4); border: 0; border-radius: var(--r-row);
+  background: none; color: var(--text-2); font: inherit; font-size: var(--f-md); text-align: left; cursor: pointer; }
+.bv-row:hover { background: var(--present-panel); }
+.bv-row[aria-current="true"] { background: var(--present-row); color: var(--text); font-weight: 700; }
+.bv-row-n { width: 16px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.bv-row-kind { color: var(--k); display: inline-flex; }
+.bv-row-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bv-row-tech { color: var(--text-3); font-size: var(--f-sm); font-weight: 400; }
+.bv-keys { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); color: var(--text-3); font-size: var(--f-xs); }
+.bv-keys span { display: inline-flex; gap: 3px; align-items: center; }
+
+.bv-right { flex: 1; min-width: 0; padding: 20px; overflow: auto; display: flex; flex-direction: column; gap: var(--s-4); }
+.bv-right > * { flex-shrink: 0; }
+/* P5-T2: height = available − 340 (min 200); below 540 available the whole column scrolls. */
+.bv-big { position: relative; height: max(200px, calc(100% - 340px)); border-radius: var(--r-card); overflow: hidden; background: var(--present-panel); }
+.bv-big-btn { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.bv-big-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bv-badge { position: absolute; left: var(--s-2); bottom: var(--s-2); padding: 2px 8px; border-radius: var(--r-sm); background: var(--present-scrim); color: var(--text);
+  font-size: var(--f-xs); font-weight: 600; pointer-events: none; }
+.bv-big-label { left: var(--s-4); bottom: var(--s-4); padding: 6px 12px; border-radius: var(--r-md); font-size: var(--f-md); }
+.bv-flash { position: absolute; right: var(--s-4); top: var(--s-4); padding: 6px 14px; border-radius: var(--r-chip); background: var(--accent); color: var(--accent-text); font-weight: 700; }
+.bv-strip-row { display: flex; align-items: flex-start; gap: var(--s-3); }
+.bv-strip { display: flex; gap: var(--s-3); overflow-x: auto; min-width: 0; }
+.bv-thumb { position: relative; flex: none; padding: 0; border: 2px solid transparent; border-radius: var(--r-md); overflow: hidden; background: none; cursor: pointer; opacity: .55; }
+.bv-thumb[aria-current] { border-color: var(--text); opacity: 1; }
+.bv-thumb .thumb { display: block; }
+.bv-head2 { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); min-width: 0; }
+.bv-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bv-video { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r-chip);
+  background: none; color: var(--text-2); font: inherit; font-size: var(--f-xs); cursor: pointer; }
+.bv-title { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.25; }
+.bv-how { display: flex; gap: var(--s-4); align-items: flex-start; }
+.bv-move { position: relative; flex: none; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; background: none; cursor: zoom-in; }
+.bv-move .thumb { display: block; }
+.bv-steps { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; }
+.bv-how[data-expanded] .bv-steps { max-height: 220px; overflow: auto; }
+.bv-steps li { display: flex; gap: var(--s-3); align-items: baseline; }
+.bv-step-n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--present-row); color: var(--text); font-size: var(--f-xs); font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; }
+.bv-step-t { min-width: 0; }
+.bv-more { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; font-size: var(--f-sm); cursor: pointer; white-space: nowrap; }
+.bv-notes { font-size: var(--f-sm); color: var(--text-3); overflow-wrap: anywhere; }
+.bv-notes p { margin: 2px 0; }
+/* Floating mini map: only in the narrow layout (P5-T2 窄窗口). */
+.bv-mini-float { display: none; }
+/* P5-T2 narrow: left column folds away; 96×96 floating mini map (click → 280×280) top-right of the big image;
+   playlist becomes a bottom strip (number + kind icon, the current item also shows its title); the rest stacks top-down. */
+@media (max-width: 1099px) {
+  .bv { flex-direction: column; overflow: hidden; }
+  .bv-left { display: contents; }
+  .bv-head { order: 0; flex: none; padding: var(--s-3) var(--s-4) 0; }
+  .bv-mini, .bv-keys, .bv-row-tech { display: none; }
+  .bv-right { order: 1; flex: 1; min-height: 0; overflow: auto; padding: var(--s-3) var(--s-4); }
+  .bv-big { height: max(200px, calc(100% - 300px)); min-height: 200px; }
+  .bv-list-head { order: 2; flex: none; margin: 0; padding: var(--s-2) var(--s-4) 0; font-size: var(--f-md); }
+  .bv-list { order: 3; flex: none; flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: var(--s-1); padding: var(--s-2) var(--s-4) var(--s-3); }
+  .bv-list li { flex: none; }
+  .bv-row { width: auto; height: 40px; padding: 0 var(--s-3); gap: var(--s-2); }
+  .bv-row-title { display: none; }
+  .bv-row[aria-current="true"] .bv-row-title { display: block; max-width: 240px; }
+  .bv-mini-float { display: block; position: absolute; top: var(--s-3); right: var(--s-3); width: 96px; height: 96px; padding: 0; z-index: 1;
+    border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; background: var(--map-bg); cursor: zoom-in; }
+  .bv-mini-float[data-big] { width: 280px; height: 280px; cursor: zoom-out; }
+}

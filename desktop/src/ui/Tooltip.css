@@ -1,0 +1,4 @@
+.tooltip-anchor { display: inline-flex; }
+.tooltip { position: fixed; z-index: var(--z-popover); pointer-events: none; padding: 4px var(--s-2); border-radius: var(--r-sm);
+  background: var(--text); color: var(--surface); font-size: var(--f-xs); white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis;
+  animation: ui-fade-in var(--t-fast) var(--ease); }

@@ -1,0 +1,2 @@
+.text-area { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.text-area .text-area-field { height: auto; padding: var(--s-2) var(--s-3); line-height: var(--lh); resize: none; display: block; }

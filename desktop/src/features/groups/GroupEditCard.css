@@ -1,0 +1,32 @@
+/* 03 P4-T3 group editor card: shares .ed (580 wide, docked) with the lineup editor. */
+.ge-body { display: flex; flex-direction: column; }
+.ge-field { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.ge-label { margin: 0; font-size: var(--f-sm); font-weight: 600; color: var(--text-2); }
+.ge-help { font-size: var(--f-xs); color: var(--text-3); }
+.ge-row2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: start; }
+.ed[data-narrow] .ge-row2 { grid-template-columns: 1fr; }
+.ge-empty { margin: 0; padding: var(--s-2) 0; font-size: var(--f-sm); color: var(--text-3); }
+.ge-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-1); }
+.ge-member { display: flex; align-items: center; gap: var(--s-2); min-height: 40px; padding: 0 var(--s-1) 0 var(--s-2); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.ge-member[data-dragging] { opacity: .5; }
+.ge-grip { display: inline-flex; color: var(--text-4); cursor: grab; flex: none; }
+.ge-n { width: 16px; flex: none; text-align: center; font-size: var(--f-xs); font-weight: 650; color: var(--text-3); }
+.ge-kind { display: inline-flex; color: var(--k); flex: none; }
+.ge-name { flex: 1 1 40%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--f-sm); font-weight: 550; }
+.ge-name[data-missing] { color: var(--text-3); font-style: italic; }
+.ge-note { flex: 1 1 35%; min-width: 60px; height: 28px; padding: 0 var(--s-2); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--text); font: inherit; font-size: var(--f-xs); }
+.ge-note:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.ge-tools { display: inline-flex; flex: none; }
+.ge-add { position: relative; }
+.ge-add-box { display: flex; align-items: center; gap: var(--s-2); height: 36px; padding: 0 var(--s-3); border: 1px dashed var(--line-strong); border-radius: var(--r-md); color: var(--text-3); }
+.ge-add-box:focus-within { border-style: solid; border-color: var(--accent); }
+.ge-add-input { flex: 1; min-width: 0; border: 0; outline: none; background: none; color: var(--text); font: inherit; font-size: var(--f-sm); }
+.ge-results { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: var(--z-popover); max-height: 260px; overflow: auto; padding: var(--s-1);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-card); }
+.ge-results-h { padding: var(--s-1) var(--s-2); font-size: var(--f-xs); color: var(--text-3); }
+.ge-opt { display: flex; align-items: center; gap: var(--s-2); width: 100%; height: 32px; padding: 0 var(--s-2); border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; font-size: var(--f-sm); text-align: left; cursor: pointer; }
+.ge-opt[aria-selected="true"] { background: var(--accent-soft); }
+.ge-opt-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ge-opt-in { flex: none; font-size: var(--f-xs); color: var(--text-3); }
+.ge-foot-gap { flex: 1; }
+.ge-del { color: var(--danger); }

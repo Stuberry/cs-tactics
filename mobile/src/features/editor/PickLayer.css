@@ -1,0 +1,15 @@
+.pick-layer { position: absolute; inset: 0; pointer-events: none; z-index: var(--z-map-ui); }
+.pick-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pick-band { stroke: #fff; stroke-width: 2; stroke-dasharray: 7 6; stroke-linecap: round; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+.pick-mark { fill: rgba(255, 255, 255, .18); stroke: #fff; stroke-width: 2; stroke-dasharray: 4 3; }
+.pick-reuse { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; padding: 2px 8px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-text); font-size: 11.5px; line-height: 16px; font-weight: 600; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.pick-bar { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 10px;
+  padding: 0 6px 0 14px; border-radius: 12px; background: var(--surface); color: var(--text); font-size: var(--f-sm); white-space: nowrap; pointer-events: auto;
+  border: 1px solid var(--line); box-shadow: var(--shadow-card); max-width: calc(100% - 32px); }
+.pick-bar strong { font-weight: 600; }
+.pick-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.pick-hint { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pick-btn { height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; flex: none; }
+.pick-btn:hover { background: var(--surface-2); }
+@media (max-width: 700px) { .pick-hint { display: none; } }

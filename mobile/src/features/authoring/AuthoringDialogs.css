@@ -1,0 +1,6 @@
+.ad-form { display: flex; flex-direction: column; gap: var(--s-3); }
+.ad-label { display: flex; flex-direction: column; gap: var(--s-1); font-size: var(--f-sm); color: var(--text-2); }
+.ad-radios { display: flex; flex-direction: column; gap: var(--s-2); }
+.ad-radio { display: flex; align-items: center; gap: var(--s-2); color: var(--text); cursor: pointer; }
+.ad-hint { color: var(--text-3); }
+.ad-groups { margin-top: var(--s-2); color: var(--text); }

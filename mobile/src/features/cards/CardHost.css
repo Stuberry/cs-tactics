@@ -1,0 +1,34 @@
+/* P2-T2/T3 card frame: positioned by CardHost independently of the entry animation. */
+.ch { position: absolute; z-index: 20; display: flex; flex-direction: column; overflow: visible;
+  transition: opacity var(--t-fast) linear; }
+.ch > .ch-content { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: inherit; max-height: inherit; }
+.ch[data-leaving], .ch-sheet[data-leaving] { animation: none; opacity: 0; transition: opacity var(--t-fast) linear; pointer-events: none; }
+.ch-sheet > .ch-content[data-dir="fwd"] { animation: ch-swap-fwd var(--t) cubic-bezier(.2,.8,.22,1) backwards; }
+.ch-sheet > .ch-content[data-dir="back"] { animation: ch-swap-back var(--t) cubic-bezier(.2,.8,.22,1) backwards; }
+@keyframes ch-swap-fwd { from { opacity: 0; transform: translate3d(18px,0,0); } to { opacity: 1; transform: none; } }
+@keyframes ch-swap-back { from { opacity: 0; transform: translate3d(-18px,0,0); } to { opacity: 1; transform: none; } }
+
+.ch-tail { position: absolute; width: 14px; height: 14px; background: var(--surface); transform: translate(-50%, -50%) rotate(45deg); pointer-events: none; }
+.ch-tail[data-side="top"] { top: 100%; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ch-tail[data-side="bottom"] { top: 0; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+.ch-tail[data-side="right"] { left: 0; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ch-tail[data-side="left"] { left: 100%; border-right: 1px solid var(--line); border-top: 1px solid var(--line); }
+
+/* Docked lineup / group placeholder (content proper is W2-B). */
+.ch-docked { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) var(--s-3) var(--s-6) var(--s-6); overflow: auto; }
+.ch-docked-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.ch-docked-actions { display: flex; gap: 2px; }
+.ch-source { display: inline-flex; align-items: center; gap: 6px; max-width: 70%; height: 28px; padding: 0 var(--s-2) 0 6px; border: 1px solid var(--line);
+  border-radius: var(--r-chip); background: var(--inset); color: var(--text-2); font-size: var(--f-sm); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-source:hover { color: var(--text); }
+.ch-docked-title { margin: 0; padding-right: var(--s-3); font-size: var(--f-xl); font-weight: 700; color: var(--text); line-height: 1.3; outline: none;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ch-docked-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ch-docked-todo { margin: var(--s-2) 0 0; color: var(--text-3); font-size: var(--f-sm); }
+
+/* Narrow: card inside the bottom sheet. */
+.ch-sheet { display: flex; flex-direction: column; gap: var(--s-2); height: 100%; min-height: 0; }
+.ch-sheet > .ch-content { flex: 1; min-height: 0; overflow: auto; }
+.ch-sheet .ch-docked { padding: 0 var(--s-1) var(--s-4); }
+.ch-back-list { align-self: flex-start; height: 28px; padding: 0 var(--s-2); border: 0; border-radius: var(--r-sm); background: none; color: var(--accent); font-size: var(--f-sm); cursor: pointer; }
+.ch-back-list:hover { background: var(--inset); }

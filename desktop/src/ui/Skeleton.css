@@ -1,0 +1,4 @@
+.skeleton { display: block; background: var(--inset); border-radius: var(--r-sm); animation: ui-pulse 1.4s var(--ease) infinite; }
+.skeleton[data-round] { border-radius: var(--r-chip); }
+[data-motion="off"] .skeleton { animation: none; }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

@@ -1,0 +1,2 @@
+.combobox-list-multi { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.combobox-list-multi .chip { height: var(--h-sm); }

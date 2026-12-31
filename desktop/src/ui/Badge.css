@@ -1,0 +1,5 @@
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-chip);
+  font-size: 10.5px; font-weight: 600; line-height: 1; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--line); }
+.badge[data-tone="accent"] { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+.badge[data-tone="danger"] { background: var(--danger); color: var(--surface); border-color: transparent; }
+.badge[data-tone="warn"] { background: var(--warn); color: var(--surface); border-color: transparent; }

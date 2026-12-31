@@ -1,0 +1,3 @@
+.virtual-list { position: relative; overflow-y: auto; }
+.virtual-list-inner { position: relative; }
+.virtual-list-row { position: absolute; left: 0; right: 0; }

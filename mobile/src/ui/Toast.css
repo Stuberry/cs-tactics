@@ -1,0 +1,16 @@
+/* 01 Toast: bottom centre (clear of the editor card's save button on the right), newest last. */
+.toast-stack { position: fixed; left: 50%; bottom: var(--s-4); transform: translateX(-50%); z-index: var(--z-toast); display: flex; flex-direction: column; gap: var(--s-2); align-items: center; pointer-events: none; }
+.toast-stack > * { pointer-events: auto; }
+.toast { display: flex; align-items: center; gap: var(--s-2); min-height: 40px; max-width: 380px; padding: var(--s-2) var(--s-3); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--r-row); box-shadow: var(--shadow-card); font-size: var(--f-sm); animation: ui-fade-in var(--t) var(--ease); }
+.toast-icon { flex: 0 0 auto; color: var(--status-mastered); }
+.toast[data-kind="error"] { background: var(--danger-soft); }
+.toast[data-kind="error"] .toast-icon { color: var(--danger); }
+.toast[data-kind="info"] .toast-icon { color: var(--text-3); }
+.toast-text { flex: 1; }
+.toast-close { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm);
+  background: none; color: var(--text-3); }
+.toast-close:hover { background: var(--inset); color: var(--text); }
+.toast-action { flex: 0 0 auto; height: 26px; padding: 0 var(--s-2); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--accent);
+  font-size: var(--f-sm); cursor: pointer; }
+.toast-action:hover { background: var(--inset); }

@@ -1,0 +1,16 @@
+/* 03 P3-T14: 360 wide, anchored beside the marker. */
+.pe { position: absolute; z-index: var(--z-card); width: 360px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-card); box-shadow: var(--shadow-card); color: var(--text); overflow: hidden; }
+.pe-head { display: flex; align-items: center; padding: var(--s-3) var(--s-3) 0 var(--s-4); }
+.pe-title { flex: 1; margin: 0; font-size: var(--f-md); font-weight: 650; }
+.pe-body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) var(--s-4); overflow-y: auto; min-height: 0; }
+.pe-label { display: flex; flex-direction: column; gap: var(--s-1); font-size: var(--f-sm); color: var(--text-2); }
+.pe-image { display: flex; align-items: center; gap: var(--s-3); }
+.pe-image-actions { display: flex; flex-direction: column; gap: var(--s-1); }
+.pe-noimg { display: grid; place-items: center; width: 120px; height: 68px; border: 1px dashed var(--line-strong); border-radius: var(--r-sm); color: var(--text-3); font-size: var(--f-xs); }
+.pe-chips { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.pe-chip { height: 26px; padding: 0 var(--s-2); border: 1px solid var(--line); border-radius: var(--r-chip); background: var(--surface); color: var(--text-2); font-size: var(--f-xs); cursor: pointer; }
+.pe-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.pe-error { margin: 0; color: var(--danger); font-size: var(--f-xs); }
+.pe-foot { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); }
+.pe-impact { flex: 1; color: var(--text-3); font-size: var(--f-xs); }

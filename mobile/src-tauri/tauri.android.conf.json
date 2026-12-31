@@ -1,0 +1,28 @@
+{
+  "productName": "cs-tactics",
+  "identifier": "app.cs2tactics.mobile",
+  "build": {
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "cs-tactics",
+        "width": 800,
+        "height": 600,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http://cs2image.localhost https://cs2image.localhost"
+    }
+  },
+  "bundle": {
+    "targets": "all",
+    "icon": [
+      "icons/128x128.png",
+      "icons/128x128@2x.png"
+    ]
+  }
+}

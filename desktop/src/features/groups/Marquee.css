@@ -1,0 +1,8 @@
+/* 03 P4-T4 Alt marquee: accent translucent rectangle, live-lit markers, action bar bottom-center of the map area. */
+.ws-marquee { position: absolute; inset: 0; pointer-events: none; z-index: var(--z-map-ui); overflow: hidden; }
+.ws-marquee-rect { position: absolute; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 2px; }
+.ws-marquee-lit { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 8px; box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px var(--accent-soft); }
+.ws-marquee-lit[data-role="throw"], .ws-marquee-lit[data-role="point"] { width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; }
+.ws-marquee-bar { position: absolute; left: 50%; bottom: var(--s-4); transform: translateX(-50%); z-index: var(--z-popover); display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-3); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); font-size: var(--f-sm); white-space: nowrap; }
+.ws-marquee-n { margin-right: var(--s-2); font-weight: 600; }

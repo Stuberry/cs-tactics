@@ -1,0 +1,25 @@
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-card); display: flex; flex-direction: column; background: var(--surface);
+  border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-card) var(--r-card) 0 0; box-shadow: var(--shadow-card);
+  box-sizing: border-box; padding-block-end: var(--sheet-inset, 0px); transition: transform var(--t-slow) cubic-bezier(.2,.8,.22,1); overflow: hidden; }
+.sheet[data-contained] { position: absolute; }
+.sheet[data-dragging] { transition: none; will-change: transform; }
+.sheet-handle { flex: 0 0 auto; display: flex; justify-content: center; padding: var(--s-2) 0 var(--s-1); cursor: grab; touch-action: none; }
+.sheet-grip { width: 36px; height: 4px; border-radius: var(--r-chip); background: var(--line-strong); }
+.sheet-title { flex: 0 0 auto; padding: 0 var(--s-4) var(--s-2); font-weight: 600; font-size: var(--f-md); }
+.sheet-body { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--s-4) var(--s-4); }
+.sheet[data-touch] { padding-block-end: calc(var(--sheet-inset, 0px) + env(safe-area-inset-bottom, 0px)); }
+.sheet-body { overscroll-behavior-y: contain; }
+.sheet-grip { transition: transform var(--t-fast) var(--ease); }
+.sheet[data-dragging] .sheet-grip { transform: scaleX(1.25); }
+.sheet-body > .lp { animation: sheet-list-in var(--t) var(--ease) backwards; }
+@keyframes sheet-list-in { from { opacity: .3; transform: translate3d(-12px,0,0); } }
+
+/* Only the moving grip has an extended hit target. Leave both sides of
+   the sheet free for controls and direct map interaction. */
+.sheet[data-touch][data-travel] { overflow: visible; }
+.sheet[data-travel] .sheet-handle { position: relative; }
+.sheet[data-travel] .sheet-handle::before {
+  content: ''; position: absolute; left: 20%; right: 20%; height: min(96px, 12vh); touch-action: none;
+}
+.sheet[data-travel="down"] .sheet-handle::before { bottom: 100%; }
+.sheet[data-travel="up"] .sheet-handle::before { top: 100%; z-index: 1; }

@@ -1,0 +1,5 @@
+.progress-image { position: relative; display: block; width: 100%; height: 100%; }
+.progress-image > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity var(--t-fast) linear; }
+.progress-image > img:not(.progress-preview) { opacity: 0; }
+.progress-image[data-ready] > img:not(.progress-preview) { opacity: 1; }
+.progress-image[data-ready] > .progress-preview { opacity: 0; }

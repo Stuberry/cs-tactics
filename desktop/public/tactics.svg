@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" width="1280" height="1280" role="img" aria-labelledby="title">
+  <title id="title">cs-tactics</title>
+  <rect id="tile" width="1280" height="1280" rx="282" fill="#fff9ef"/>
+  <g fill="none" stroke="#202124" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="232" y="148" width="864" height="984" rx="126"/>
+    <path d="M154 388H302M154 640H302M154 892H302"/>
+    <path d="M535 325H491Q408 325 408 413T491 501H535M756 325H665A44 44 0 0 0 665 413H715A44 44 0 0 1 715 501H620M844 325H922Q978 325 978 368Q978 393 952 412L841 501H980"/>
+    <path d="M771 779H952M771 923H893" stroke-width="54"/>
+    <g stroke="#ff7608" stroke-width="53" transform="rotate(22 538 834)">
+      <rect x="436" y="729" width="200" height="256" rx="69"/>
+      <path d="M486 720V662H602L688 757"/>
+      <circle cx="424" cy="662" r="51"/>
+    </g>
+  </g>
+</svg>

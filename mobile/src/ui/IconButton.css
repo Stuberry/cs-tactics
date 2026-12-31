@@ -1,0 +1,11 @@
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: var(--h-md); height: var(--h-md); padding: 0;
+  border-radius: var(--r-md); border: 1px solid transparent; background: transparent; color: var(--text-2);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), scale var(--t-fast) var(--ease); }
+.icon-button[data-size="sm"] { width: var(--h-sm); height: var(--h-sm); }
+.icon-button[data-size="lg"] { width: var(--h-lg); height: var(--h-lg); }
+.icon-button:hover:not(:disabled) { background: var(--inset); color: var(--text); }
+.icon-button:active:not(:disabled) { scale: .91; }
+.icon-button[data-variant="default"] { background: var(--surface); border-color: var(--line-strong); }
+.icon-button[data-variant="primary"] { background: var(--accent); color: var(--accent-text); }
+.icon-button[data-pressed] { background: var(--accent-soft); color: var(--text); }
+.icon-button:disabled { opacity: .48; cursor: default; }

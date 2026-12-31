@@ -1,0 +1,3 @@
+.thumb { position: relative; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; border-radius: var(--r-sm); background: var(--inset); }
+.thumb[data-state="error"] { background: color-mix(in srgb, currentColor 14%, var(--surface-2)); }
+.thumb-img { width: 100%; height: 100%; object-fit: cover; animation: ui-fade-in var(--t-fast) linear backwards; }

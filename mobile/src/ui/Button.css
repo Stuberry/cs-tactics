@@ -1,0 +1,15 @@
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: var(--h-md); padding: 0 var(--s-3);
+  border-radius: var(--r-md); border: 1px solid transparent; font-weight: 500; font-size: var(--f-md); white-space: nowrap;
+  background: transparent; color: var(--text); transition: background var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), opacity var(--t-fast), scale var(--t-fast) var(--ease); }
+.button[data-size="sm"] { height: var(--h-sm); font-size: var(--f-sm); }
+.button[data-size="lg"] { height: var(--h-lg); }
+.button[data-variant="primary"] { background: var(--accent); color: var(--accent-text); }
+.button[data-variant="primary"]:hover:not(:disabled) { filter: brightness(1.06); }
+.button[data-variant="default"] { background: var(--surface); border-color: var(--line-strong); }
+.button[data-variant="default"]:hover:not(:disabled), .button[data-variant="ghost"]:hover:not(:disabled), .button[data-variant="danger"]:hover:not(:disabled) { background: var(--inset); }
+.button[data-variant="danger"] { color: var(--danger); }
+.button:active:not(:disabled) { scale: .97; }
+.button:disabled { opacity: .48; cursor: default; }
+.button[data-loading] { cursor: progress; }
+.button-spinner { animation: ui-spin 800ms linear infinite; }
+[data-motion="off"] .button-spinner { animation: none; }

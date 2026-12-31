@@ -1,0 +1,28 @@
+/* P2-T6: above cards and the top bar, below dialogs (G-24). */
+.iv { position: fixed; inset: 0; z-index: var(--z-popover); display: flex; flex-direction: column; background: var(--viewer-bg, rgba(0, 0, 0, .88));
+  color: white; outline: none; user-select: none; }
+.iv-top { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3) var(--s-4); }
+.iv-top .icon-btn, .iv-top button { color: white; }
+.iv-counter { font-size: var(--f-sm); font-weight: 600; padding: 4px 10px; border-radius: var(--r-chip); background: rgba(255, 255, 255, .12); }
+.iv-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; margin: 0 var(--s-6); }
+.iv[data-zoomed] .iv-stage { cursor: grab; }
+.iv[data-zoomed] .iv-stage:active { cursor: grabbing; }
+.iv-img { width: 100%; height: 100%; object-fit: contain; transform-origin: center; opacity: 0; }
+.iv-img[data-full] { opacity: 1; }
+.iv-preview { position: absolute; width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+  transition: opacity var(--t-fast) linear; }
+.iv-img[data-full] + .iv-preview { opacity: 0; visibility: hidden; transition: opacity var(--t-fast) linear, visibility 0s var(--t-fast); }
+.iv { animation: ui-fade-in var(--t-fast) linear backwards; }
+.iv-stage { animation: iv-open var(--t) var(--ease) backwards; }
+.iv[data-leaving] { pointer-events: none; animation: none; opacity: 0; transition: opacity var(--t-fast) linear; }
+@keyframes iv-open { from { transform: scale(.97); opacity: .25; } }
+.iv-thumb { transition: opacity var(--t-fast) linear, border-color var(--t-fast) linear; }
+.iv-nav { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14);
+  color: white; font-size: 26px; line-height: 1; cursor: pointer; }
+.iv-nav:hover { background: rgba(255, 255, 255, .26); }
+.iv-nav[data-dir="prev"] { left: var(--s-3); }
+.iv-nav[data-dir="next"] { right: var(--s-3); }
+.iv-strip { display: flex; justify-content: center; gap: var(--s-2); padding: var(--s-3) var(--s-4) var(--s-4); overflow-x: auto; }
+.iv-thumb { padding: 0; border: 2px solid transparent; border-radius: var(--r-sm); background: none; cursor: pointer; overflow: hidden; opacity: .6; flex: none; }
+.iv-thumb[aria-current] { border-color: var(--accent); opacity: 1; }
+.iv-thumb:hover { opacity: 1; }

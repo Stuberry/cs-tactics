@@ -1,0 +1,24 @@
+.rail { flex: none; width: 52px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-panel); }
+.rail-sep { width: 24px; height: 1px; flex: none; background: var(--line); }
+.rail-spacer { flex: 1; }
+.rail-btn { position: relative; display: grid; place-items: center; width: 40px; height: 40px; flex: none; padding: 0; border: 0;
+  border-radius: 12px; background: transparent; color: var(--text-2); cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.rail-btn:hover { background: var(--inset); color: var(--text); }
+.rail-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+/* Indicator on the rail's left edge: 6px button inset + 1px rail border. */
+.rail-btn[aria-pressed="true"]::before { content: ''; position: absolute; left: -7px; top: 10px; bottom: 10px; width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--accent); }
+/* Inverted token colours so the bubble flips with the theme; the delay applies only on show. */
+.rail-tip { position: absolute; left: calc(100% + 10px); top: 50%; transform: translate(-4px, -50%); padding: 5px 9px;
+  border-radius: var(--r-sm); background: var(--text); color: var(--surface); font-size: var(--f-sm); line-height: 1.3;
+  white-space: nowrap; pointer-events: none; opacity: 0; z-index: var(--z-popover);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.rail-tip::before { content: ''; position: absolute; left: -4px; top: 50%; width: 8px; height: 8px; background: inherit;
+  transform: translateY(-50%) rotate(45deg); border-radius: 1px; }
+.rail-btn:hover .rail-tip, .rail-btn:focus-visible .rail-tip { opacity: 1; transform: translate(0, -50%); transition-delay: 300ms; }
+.rail-handle { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 18px; height: 56px;
+  border-radius: 0 10px 10px 0; background: var(--surface); box-shadow: var(--shadow-panel); z-index: calc(var(--z-map-ui) + 1); }
+.rail-handle:hover { background: var(--surface); }
+.rail-handle > svg { width: 16px; height: 16px; flex: none; }

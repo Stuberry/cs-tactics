@@ -1,0 +1,7 @@
+.place-bar { position: absolute; left: 50%; top: var(--s-4); transform: translateX(-50%); z-index: var(--z-map-ui); height: 38px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 10px; padding: 0 6px 0 14px; border-radius: var(--r-md); background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); box-shadow: var(--shadow-card); font-size: var(--f-sm); white-space: nowrap; max-width: calc(100% - 32px); }
+.place-bar strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.place-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.place-btn { height: 28px; padding: 0 10px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: inherit; cursor: pointer; flex: none; display: inline-flex; align-items: center; gap: 6px; }

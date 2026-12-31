@@ -1,0 +1,97 @@
+/* P0-T2 design tokens. The only file allowed to hold raw colour values (G-23). */
+:root {
+  --bg: #f3f1ec;
+  --surface: #ffffff;
+  --surface-2: #f6f4f0;
+  --inset: #e9e6df;
+  --line: #e6e2da;
+  --line-strong: #d6d1c7;
+  --text: #1b1c1f;
+  --text-2: #5c6069;
+  --text-3: #696c74; /* W5-B: was #6e7179 (4.33:1 on --bg); now ≥ 4.5:1 per P5-T4 */
+  --text-4: #9a9ca3;
+  --accent: #2f43c9;
+  --accent-text: #ffffff;
+  --accent-soft: #eef0fb;
+  --danger: #b4544c;
+  --danger-soft: #f7ebe9;
+  --warn: #b07a12;
+  --side-t: #c0754a;
+  --side-ct: #5b7fa6;
+  --status-new: #9a9ca3;
+  --status-learning: #e2a93b;
+  --status-mastered: #6a9e50;
+  --group-variant: #2b6bd1;
+  --group-combo: #4f7f38;
+  --map-bg: #0d1014;
+  --map-ring: #0d1014;
+  --backdrop: rgba(0, 0, 0, .36);
+
+  /* soft palette (default) */
+  --kind-smoke: #7a8699;
+  --kind-flash: #b3943f;
+  --kind-molotov: #b5643c;
+  --kind-he: #868b3c;
+  --kind-decoy: #8e7ca8;
+  --kind-other: #7e8a94;
+  /* Map markers always use the dark step (map background is always dark). */
+  --kind-map-smoke: #93a0b2;
+  --kind-map-flash: #c9a958;
+  --kind-map-molotov: #cb7a52;
+  --kind-map-he: #9ba055;
+  --kind-map-decoy: #a390bd;
+  --kind-map-other: #94a0aa;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px;
+  --r-chip: 999px; --r-sm: 6px; --r-md: 10px; --r-row: 12px; --r-panel: 16px; --r-card: 18px; --r-map: 20px;
+  --f-xs: 11.5px; --f-sm: 13px; --f-md: 14px; --f-lg: 16px; --f-xl: 20px; --f-2xl: 30px;
+  --lh: 1.45;
+  --h-sm: 28px; --h-md: 34px; --h-lg: 40px;
+  --shadow-panel: 0 1px 2px rgba(30, 25, 15, .04);
+  --shadow-card: 0 2px 6px rgba(20, 18, 12, .10), 0 24px 60px rgba(20, 18, 12, .28);
+  --t-fast: 100ms; --t: 160ms; --t-slow: 220ms;
+  --ease: cubic-bezier(.2, 0, .2, 1);
+  /* P5-T2: the big view's dark ground does not follow the theme. */
+  --present-bg: #090b0e; --present-panel: #14171c; --present-row: #1d2128; --present-scrim: rgba(0, 0, 0, .6);
+  --z-map: 0; --z-map-ui: 10; --z-panel: 20; --z-card: 30; --z-topbar: 40; --z-popover: 50; --z-dialog: 60; --z-toast: 70;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0d1014;
+  --surface: #181c22;
+  --surface-2: #1e232b;
+  --inset: rgba(255, 255, 255, .06);
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .14);
+  --text: #eef0f3;
+  --text-2: #a5abb6;
+  --text-3: #8b919c;
+  --text-4: #6c7380;
+  --accent: #eef0f3;
+  --accent-text: #0d1014;
+  --accent-soft: rgba(255, 255, 255, .09);
+  --danger: #d48078;
+  --danger-soft: #332423;
+  --warn: #e2a93b;
+  --side-t: #d08a5e;
+  --side-ct: #7ba2c9;
+  --group-variant: #6ea8fe;
+  --group-combo: #86b86b;
+  --kind-smoke: #93a0b2;
+  --kind-flash: #c9a958;
+  --kind-molotov: #cb7a52;
+  --kind-he: #9ba055;
+  --kind-decoy: #a390bd;
+  --kind-other: #94a0aa;
+  --shadow-card: 0 2px 6px rgba(20, 18, 12, .40), 0 24px 60px rgba(20, 18, 12, .60);
+  color-scheme: dark;
+}
+
+[data-motion="off"] { --t-fast: 0ms; --t: 0ms; --t-slow: 0ms; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t: 0ms; --t-slow: 0ms; }
+}
+/* P5-T4: only during an explicit theme switch (theme.ts removes the attribute after 200ms). */
+[data-theme-switching], [data-theme-switching] * { transition: color 200ms linear, background-color 200ms linear, border-color 200ms linear, fill 200ms linear, stroke 200ms linear !important; }
+[data-theme-switching][data-motion="off"], [data-theme-switching][data-motion="off"] * { transition: none !important; }

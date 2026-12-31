@@ -1,0 +1,24 @@
+.ws { position: fixed; inset: 0; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4); background: var(--bg); overflow: hidden; }
+.ws-body { flex: 1; min-height: 0; display: flex; gap: var(--s-3); }
+.ws-map { position: relative; flex: 1; min-width: 0; border-radius: var(--r-map); overflow: hidden; background: var(--map-bg); }
+.ws-map-view { position: absolute; inset: 0; }
+.ws-map-skeleton { position: absolute; inset: 0; background: var(--map-bg); animation: ui-pulse 1.4s var(--ease) infinite; }
+.ws-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-3); background: var(--surface); }
+.ws-error { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-3);
+  background: var(--surface); color: var(--text); border-radius: inherit; padding: var(--s-6); text-align: center; }
+.ws > .ws-error { position: relative; flex: 1; border-radius: var(--r-panel); }
+.ws-error-title { font-size: var(--f-lg); font-weight: 600; }
+.ws-error-kind { color: var(--text-3); font-size: var(--f-sm); }
+.ws-error-details { max-width: 520px; color: var(--text-3); font-size: var(--f-xs); }
+.ws-error-details code { display: block; margin-top: var(--s-2); white-space: pre-wrap; word-break: break-all; }
+.ws-tray-skeleton { display: flex; align-items: center; margin: 0 var(--s-3); }
+.ws[data-layout="narrow"] .ws-tray-skeleton { margin: 0; }
+/* P5-T3 rule 3: the sheet floats over the map area. */
+.ws[data-layout="narrow"] .sheet { left: var(--s-4); right: var(--s-4); }
+.ws-body { position: relative; }
+/* P3-T12: write committed but the re-read failed. */
+.ws-refresh-banner { position: fixed; left: 50%; top: 76px; transform: translateX(-50%); z-index: var(--z-toast); display: flex; gap: 12px; align-items: center;
+  padding: 8px 10px 8px 16px; border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-card);
+  border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); font-size: var(--f-sm); }
+
+.ws-body[aria-busy="true"] { cursor: progress; pointer-events: none; }

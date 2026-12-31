@@ -1,0 +1,25 @@
+.topbar { position: relative; z-index: var(--z-topbar); flex: 0 0 auto; display: flex; flex-direction: column; gap: var(--s-2); }
+.topbar-row { display: flex; align-items: center; gap: var(--s-2); height: 52px; min-width: 0; white-space: nowrap; }
+.topbar-row2 { display: flex; height: 44px; min-width: 0; }
+.topbar-brand { display: flex; align-items: center; gap: var(--s-2); flex: none; }
+.topbar-logo { width: 28px; height: 28px; display: block; flex: none; }
+.topbar-brand-name { font-weight: 700; font-size: var(--f-lg); }
+.topbar-map { display: inline-flex; align-items: center; gap: var(--s-2); flex: none; height: var(--h-md); padding: 0 var(--s-2); margin-left: var(--s-2);
+  border: 0; border-left: 1px solid var(--line-strong); border-radius: 0; background: none; color: var(--text); }
+.topbar-map:hover .topbar-map-name { color: var(--accent); }
+.topbar-map-name { font-size: 15px; font-weight: 600; }
+.topbar-map-en { color: var(--text-3); font-size: var(--f-sm); }
+.topbar-tray-slot { flex: 0 1 auto; min-width: 0; display: flex; }
+.topbar-spacer { flex: 1 1 0; min-width: 0; }
+.topbar-search-slot { flex: none; display: flex; align-items: center; }
+.topbar-tools { display: flex; gap: 2px; flex: none; }
+.topbar-anchor { display: inline-flex; }
+.topbar .segmented { flex: none; }
+.topbar-menu { display: flex; flex-direction: column; min-width: 200px; max-height: 60vh; overflow: auto; }
+.topbar-menu-item { display: flex; align-items: center; gap: var(--s-2); justify-content: flex-start; padding: var(--s-2) var(--s-3); border: 0; border-radius: var(--r-sm);
+  background: none; text-align: left; font-size: var(--f-md); }
+.topbar-menu-item .topbar-map-en { margin-left: auto; }
+.topbar-menu-item:hover, .topbar-menu-item:focus-visible { background: var(--inset); outline: none; }
+.topbar-menu-item[data-selected] { background: var(--accent-soft); font-weight: 600; }
+.topbar-menu-sep { height: 1px; margin: var(--s-1) 0; background: var(--line); }
+.topbar[data-layout="narrow"] .topbar-map { border-left: 0; margin-left: 0; }

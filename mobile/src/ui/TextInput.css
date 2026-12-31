@@ -1,0 +1,10 @@
+.text-input { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.text-input-field, .text-area-field { width: 100%; height: 36px; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  background: var(--surface); color: var(--text); font-size: var(--f-md); transition: border-color var(--t-fast) var(--ease); }
+.text-input-field::placeholder, .text-area-field::placeholder { color: var(--text-4); }
+.text-input-field:focus, .text-area-field:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 1px var(--accent); }
+.text-input[data-error] .text-input-field, .text-area[data-error] .text-area-field { border-color: var(--danger); }
+.text-input[data-error] .text-input-field:focus, .text-area[data-error] .text-area-field:focus { box-shadow: 0 0 0 1px var(--danger); }
+.text-input-field:disabled, .text-area-field:disabled { opacity: .48; cursor: not-allowed; background: var(--inset); }
+.text-input-field:read-only:not(:disabled), .text-area-field:read-only:not(:disabled) { background: var(--inset); border-color: var(--line); color: var(--text-2); }
+.text-input-error { font-size: var(--f-xs); color: var(--danger); }

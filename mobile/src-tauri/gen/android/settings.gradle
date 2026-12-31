@@ -1,0 +1,15 @@
+include ':app'
+
+apply from: 'tauri.settings.gradle'
+
+// Keep the compatibility build alongside the previously signed Android app.
+gradle.beforeProject { project ->
+    if (project.path == ':app') {
+        project.pluginManager.withPlugin('com.android.application') {
+            project.extensions.getByName('androidComponents').finalizeDsl { android ->
+                android.buildTypes.getByName('debug').applicationIdSuffix = '.reader'
+                android.buildTypes.getByName('release').applicationIdSuffix = '.reader.fast'
+            }
+        }
+    }
+}

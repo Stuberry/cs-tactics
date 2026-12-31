@@ -1,0 +1,11 @@
+.ed-video { display: flex; flex-direction: column; gap: 8px; }
+.ed-video-times { display: flex; gap: 12px; }
+.ed-clock { display: flex; align-items: center; gap: 6px; font-size: var(--f-sm); }
+.ed-clock .text-input, .ed-clock input { width: 110px; }
+.ed-video-local { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ed-video-file { font-size: var(--f-sm); }
+.ed-video-composed { display: flex; gap: 8px; align-items: center; font-size: var(--f-xs); min-width: 0; }
+.ed-video-composed code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); min-width: 0; }
+.ed-video-platform { font-weight: 600; flex: none; }
+.ed-video .ed-hint { color: var(--text-3); font-size: var(--f-xs); }
+.ed-video .ed-link { color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
